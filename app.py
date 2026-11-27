@@ -474,6 +474,9 @@ def delete_meeting(meeting_id):
     flash("Meeting summary deleted.", "info")
     return redirect(url_for("meetings"))
 
+@app.route("/health")
+def health():
+    return "OK", 200
 
 if __name__ == "__main__":
     print(">>> WorkFlow AI v2 | Gemini Live:", is_gemini_configured())
