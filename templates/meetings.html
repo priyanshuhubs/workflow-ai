@@ -16,13 +16,7 @@
 <section class="two-col-grid">
   <!-- Input Form -->
   <div class="card">
-    <div class="card-header-row" style="margin-bottom: 0.4rem;">
-      <h2>Meeting Notes</h2>
-      <button type="button" class="btn btn-mic btn-sm" data-mic-target="meetingRawNotes" title="Dictate meeting notes">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-        <span class="mic-label">Speak</span>
-      </button>
-    </div>
+    <h2>Meeting Notes</h2>
     <p class="muted small">Supports raw bullet points, call transcripts, or voice dictation.</p>
 
     <form id="meetingForm" class="form-stack">
@@ -39,7 +33,23 @@
 
       <div class="form-group">
         <label for="meetingRawNotes">Raw Notes / Transcript</label>
-        <textarea id="meetingRawNotes" rows="9" placeholder="Paste discussion points, decisions, and who agreed to do what..." required></textarea>
+        <!-- Textarea with floating bottom-right Mic + Animated Wave + Stop Square -->
+        <div class="textarea-voice-wrap">
+          <textarea id="meetingRawNotes" rows="9" placeholder="Paste discussion points or tap the mic button to speak..." required></textarea>
+          <div class="voice-controls" data-voice-wrap="meetingRawNotes">
+            <button type="button" class="voice-mic-btn" data-mic-target="meetingRawNotes" title="Start voice dictation" aria-label="Start voice dictation">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <div class="voice-active-pill" style="display: none;">
+              <span class="voice-waves" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </span>
+              <button type="button" class="voice-stop-btn" title="Stop recording" aria-label="Stop recording">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="2.5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <button type="submit" id="meetingSubmitBtn" class="btn btn-primary btn-full">

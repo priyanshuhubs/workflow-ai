@@ -3,7 +3,7 @@
  * -------
  * WorkFlow.ai v2 Frontend Controller:
  *  1. Safe Markdown Renderer
- *  2. Web Speech API Voice-to-Text Mic Dictation (works in Chrome/Edge/Brave)
+ *  2. Inline Voice-to-Text Dictation (Mic -> Animated Waveform + Red Stop Square)
  *  3. Live Search for Saved Documents & Meeting Archive
  *  4. 6-Mode Writing Studio (Email, Smart Reply, Doc, Grammar, Tone, Translate)
  *  5. Meeting Hub (Sample Notes, Summary, Extracted Action Items, 1-Click Dashboard Import)
@@ -75,45 +75,54 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Voice-to-Text Dictation (Web Speech API)
+// Inline Voice-to-Text Dictation (Mic -> Animated Waves + Stop Square)
 // ---------------------------------------------------------------------------
 function initVoiceDictation() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const micButtons = document.querySelectorAll("[data-mic-target]");
-  if (!micButtons.length) return;
 
-  micButtons.forEach((btn) => {
-    const targetId = btn.dataset.micTarget;
-    const labelEl = btn.querySelector(".mic-label");
+  document.querySelectorAll("[data-voice-wrap]").forEach((wrap) => {
+    const targetId = wrap.dataset.voiceWrap;
+    const micBtn = wrap.querySelector(".voice-mic-btn");
+    const activePill = wrap.querySelector(".voice-active-pill");
+    const stopBtn = wrap.querySelector(".voice-stop-btn");
+    if (!micBtn || !activePill || !stopBtn) return;
+
+    // Small status hint right below the textarea wrapper for clear error feedback
+    let hintEl = wrap.parentElement.querySelector(".voice-error-hint");
+    if (!hintEl) {
+      hintEl = document.createElement("span");
+      hintEl.className = "tiny muted voice-error-hint";
+      hintEl.style.marginTop = "0.25rem";
+      wrap.parentElement.appendChild(hintEl);
+    }
 
     if (!SpeechRecognition) {
-      btn.title = "Voice dictation works in Chrome, Edge, or Brave.";
-      btn.style.opacity = "0.5";
-      btn.addEventListener("click", () => alert("Voice dictation is supported in Chrome, Edge, and Brave browsers."));
+      micBtn.style.opacity = "0.45";
+      micBtn.addEventListener("click", () => {
+        hintEl.textContent = "Voice dictation requires Chrome or Edge.";
+      });
       return;
     }
 
     let recognition = null;
-    let listening = false;
+    let shouldListen = false;
 
-    btn.addEventListener("click", () => {
-      const textarea = document.getElementById(targetId);
-      if (!textarea) return;
+    const resetUI = () => {
+      shouldListen = false;
+      activePill.style.display = "none";
+      micBtn.style.display = "inline-flex";
+    };
 
-      if (listening && recognition) {
-        recognition.stop();
-        return;
-      }
-
+    const startRecognition = (textarea) => {
       recognition = new SpeechRecognition();
       recognition.lang = "en-IN";
-      recognition.continuous = true;
+      recognition.continuous = false; // More reliable on Android & Desktop Chrome
       recognition.interimResults = false;
 
       recognition.onstart = () => {
-        listening = true;
-        btn.classList.add("recording");
-        if (labelEl) labelEl.textContent = "Listening...";
+        hintEl.textContent = "";
+        micBtn.style.display = "none";
+        activePill.style.display = "inline-flex";
       };
 
       recognition.onresult = (event) => {
@@ -129,19 +138,50 @@ function initVoiceDictation() {
         }
       };
 
+      recognition.onerror = (event) => {
+        if (event.error === "network") {
+          hintEl.textContent = "Voice service blocked (Brave blocks speech API — please use Chrome or Edge).";
+          resetUI();
+        } else if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+          hintEl.textContent = "Microphone permission blocked. Allow mic access in browser settings.";
+          resetUI();
+        } else if (event.error !== "no-speech") {
+          hintEl.textContent = `Voice error: ${event.error}`;
+          resetUI();
+        }
+      };
+
       recognition.onend = () => {
-        listening = false;
-        btn.classList.remove("recording");
-        if (labelEl) labelEl.textContent = "Speak";
+        // Auto-restart smoothly until user taps the red Stop square
+        if (shouldListen) {
+          try {
+            startRecognition(textarea);
+          } catch (_) {
+            resetUI();
+          }
+        } else {
+          resetUI();
+        }
       };
 
-      recognition.onerror = () => {
-        listening = false;
-        btn.classList.remove("recording");
-        if (labelEl) labelEl.textContent = "Speak";
-      };
+      try {
+        recognition.start();
+      } catch (_) {
+        resetUI();
+      }
+    };
 
-      recognition.start();
+    micBtn.addEventListener("click", () => {
+      const textarea = document.getElementById(targetId);
+      if (!textarea) return;
+      shouldListen = true;
+      startRecognition(textarea);
+    });
+
+    stopBtn.addEventListener("click", () => {
+      shouldListen = false;
+      if (recognition) recognition.stop();
+      resetUI();
     });
   });
 }

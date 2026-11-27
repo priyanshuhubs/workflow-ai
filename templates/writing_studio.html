@@ -33,14 +33,7 @@
 <section class="two-col-grid">
   <!-- Input Workbench -->
   <div class="card">
-    <div class="card-header-row" style="margin-bottom: 0.4rem;">
-      <h2 id="writingFormTitle">Generate Professional Email</h2>
-      <!-- Voice-to-Text Mic Button -->
-      <button type="button" class="btn btn-mic btn-sm" data-mic-target="writingInput" title="Dictate using your microphone">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-        <span class="mic-label">Speak</span>
-      </button>
-    </div>
+    <h2 id="writingFormTitle">Generate Professional Email</h2>
     <p class="muted small" id="writingFormHint">Add your key points and recipient context to draft a ready-to-send email.</p>
 
     <form id="writingForm" class="form-stack">
@@ -86,7 +79,23 @@
           <label for="writingInput" id="writingInputLabel">Key Points / Rough Text</label>
           <span id="wordCountBadge" class="tiny muted mono">0 words &bull; ~0m read</span>
         </div>
-        <textarea id="writingInput" rows="7" placeholder="Type or click 'Speak' to dictate your rough points..." required></textarea>
+        <!-- Textarea with floating bottom-right Mic + Animated Wave + Stop Square -->
+        <div class="textarea-voice-wrap">
+          <textarea id="writingInput" rows="7" placeholder="Type or tap the mic button to speak..." required></textarea>
+          <div class="voice-controls" data-voice-wrap="writingInput">
+            <button type="button" class="voice-mic-btn" data-mic-target="writingInput" title="Start voice dictation" aria-label="Start voice dictation">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <div class="voice-active-pill" style="display: none;">
+              <span class="voice-waves" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </span>
+              <button type="button" class="voice-stop-btn" title="Stop recording" aria-label="Stop recording">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="2.5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <button type="submit" id="writingSubmitBtn" class="btn btn-primary btn-full">Generate Output</button>
