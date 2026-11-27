@@ -40,9 +40,9 @@ Employees frequently spend time drafting professional emails, meeting summaries,
 | # | Name | Role | Contact / Profile |
 |---|------|------|-------------------|
 | 1 | **Priyanshu Negi** *(Project Lead & Creator)* | Full-Stack Architecture, Gemini AI Integration, UI/UX & Deployment | [GitHub](https://github.com/priyanshuhubs) &bull; [LinkedIn](https://www.linkedin.com/in/priyanshu-negi-a26a76384/) &bull; [Instagram](https://www.instagram.com/priyanshunegi.uk/) |
-| 2 | **Sishank Rathore** | Frontend Templates & Mobile Testing | [GitHub]https://github.com/sishank10368xlld-eng |
-| 3 | **Govind Chauhan** | Database Testing & Quality Assurance | [GitHub]https://github.com/govindrrajput |
-| 4 | **Anmol Gupta** | Documentation & Presentation | [GitHub]https://github.com/anmolg-codes |
+| 2 | **Sishank Rathore** | Frontend Templates & Mobile Testing | [GitHub](https://github.com/sishank10368xlld-eng) |
+| 3 | **Govind Chauhan** | Database Testing & Quality Assurance | [GitHub](https://github.com/govindrrajput) |
+| 4 | **Anmol Gupta** | Documentation & Presentation | [GitHub](https://github.com/anmolg-codes) |
 
 **Contact (Lead Developer):** [priyanshunegi242@gmail.com](mailto:priyanshunegi242@gmail.com) &bull; +91 8057944866
 
