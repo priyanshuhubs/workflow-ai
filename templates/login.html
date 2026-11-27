@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+          <path d="M10 20L17 44L24 25L31 44L38 20" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 20H54M44 32H52M44 20V44" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>Sign in to WorkFlow.ai</h1>
+      <p class="muted small">Executive email drafting, voice-to-doc workflows, and instant meeting intelligence.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('login') }}" class="form-stack">
+      <div class="form-group">
+        <label for="email">Work Email</label>
+        <input type="email" id="email" name="email" placeholder="name@company.com" required autofocus />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+    </form>
+
+    <p class="auth-footer muted">
+      New to WorkFlow.ai? <a href="{{ url_for('signup') }}" class="text-link">Create an account</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

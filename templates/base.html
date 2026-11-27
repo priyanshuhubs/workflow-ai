@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06080d" />
+  <title>{% block title %}WorkFlow AI{% endblock %} — Professional Communication Suite</title>
+  <!-- Unique Bespoke SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}" />
+  <!-- Typography: Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Carbon Glass & Electric Cobalt Mobile-First Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="{{ 'has-bottom-nav' if session.get('user_id') else '' }}">
+  <!-- Top Bar (Compact on Mobile, Full Navigation on Desktop) -->
+  {% if session.get('user_id') %}
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-brand">
+        <a href="{{ url_for('dashboard') }}" class="brand-link">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <path d="M10 20L17 44L24 25L31 44L38 20" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M44 20H54M44 32H52M44 20V44" stroke="#3b82f6" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">WorkFlow<span class="brand-dot">.</span>ai</span>
+        </a>
+        <span class="status-chip {{ 'status-live' if gemini_live else 'status-demo' }}"
+              title="{{ 'Connected to Google Gemini API' if gemini_live else 'Add GEMINI_API_KEY in .env for live AI' }}">
+          <span class="status-pulse"></span>
+          {{ 'LIVE' if gemini_live else 'DEMO' }}
+        </span>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="{{ url_for('dashboard') }}" class="nav-link {{ 'active' if request.endpoint == 'dashboard' else '' }}">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/>
+            <rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="{{ url_for('writing_studio') }}" class="nav-link {{ 'active' if request.endpoint == 'writing_studio' else '' }}">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          Writing Studio
+        </a>
+        <a href="{{ url_for('meetings') }}" class="nav-link {{ 'active' if request.endpoint == 'meetings' else '' }}">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 2v4M16 2v4M3 10h18M8 14h4M8 17h8"/>
+          </svg>
+          Meeting Hub
+        </a>
+      </nav>
+
+      <div class="nav-user">
+        <span class="user-pill">{{ current_user_name }}</span>
+        <a href="{{ url_for('logout') }}" class="btn btn-ghost btn-sm" title="Sign Out">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span class="hide-xs">Sign Out</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  {% endif %}
+
+  <!-- Main Workspace -->
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+              <span>{{ message }}</span>
+              <button type="button" class="flash-close" onclick="this.parentElement.remove()" aria-label="Dismiss">&times;</button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Owner & Team Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="brand-badge brand-badge-sm" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 64 64" fill="none">
+              <path d="M10 20L17 44L24 25L31 44L38 20" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M44 20H54M44 32H52M44 20V44" stroke="#3b82f6" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <strong>WorkFlow.ai</strong>
+            <p class="muted tiny">Built by Priyanshu Negi</p>
+          </div>
+        </div>
+        <p class="muted tiny team-line">
+          Team: Priyanshu Negi &bull; Shreeshyam Rathore &bull; Govind Chauhan &bull; Anmol Gupta
+        </p>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <a href="mailto:priyanshunegi242@gmail.com" class="contact-item">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          priyanshunegi242@gmail.com
+        </a>
+        <a href="tel:+918057944866" class="contact-item">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+          +91 8057944866
+        </a>
+      </div>
+
+      <div class="footer-col footer-socials">
+        <a href="https://github.com/priyanshuhubs" target="_blank" rel="noopener" class="social-chip">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.81c0 .27.18.6.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/priyanshu-negi-a26a76384/" target="_blank" rel="noopener" class="social-chip">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17V10.66H6.22V17H8.34M7.28 9.79C7.96 9.79 8.51 9.24 8.51 8.56C8.51 7.88 7.96 7.33 7.28 7.33C6.6 7.33 6.05 7.88 6.05 8.56C6.05 9.24 6.6 9.79 7.28 9.79M17.78 17V13.52C17.78 11.66 16.79 10.79 15.46 10.79C14.39 10.79 13.91 11.38 13.64 11.79V10.66H11.53C11.56 11.27 11.53 17 11.53 17H13.64V13.46C13.64 13.27 13.65 13.08 13.71 12.95C13.86 12.58 14.2 12.2 14.77 12.2C15.52 12.2 15.82 12.77 15.82 13.61V17H17.78Z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://www.instagram.com/priyanshunegi.uk/" target="_blank" rel="noopener" class="social-chip">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 WorkFlow.ai &mdash; Designed &amp; Engineered by <strong>Priyanshu Negi</strong>
+    </div>
+  </footer>
+
+  <!-- Mobile-First Native App Bottom Tab Bar (Hidden on Desktop >= 768px) -->
+  {% if session.get('user_id') %}
+  <nav class="mobile-bottom-nav" aria-label="Mobile App Navigation">
+    <a href="{{ url_for('dashboard') }}" class="bottom-tab {{ 'active' if request.endpoint == 'dashboard' else '' }}">
+      <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/>
+        <rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="{{ url_for('writing_studio') }}" class="bottom-tab {{ 'active' if request.endpoint == 'writing_studio' else '' }}">
+      <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+      </svg>
+      <span>Studio</span>
+    </a>
+    <a href="{{ url_for('meetings') }}" class="bottom-tab {{ 'active' if request.endpoint == 'meetings' else '' }}">
+      <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 2v4M16 2v4M3 10h18M8 14h4M8 17h8"/>
+      </svg>
+      <span>Meetings</span>
+    </a>
+  </nav>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

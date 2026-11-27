@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Writing Studio{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div>
+    <span class="eyebrow mono">6-MODE AI WORKBENCH</span>
+    <h1>Writing &amp; Email Studio</h1>
+    <p class="muted small">Draft emails, generate smart replies, structure docs, polish grammar, adjust tone, or translate.</p>
+  </div>
+</header>
+
+<!-- 6-Mode Horizontally Scrollable Tab Bar -->
+<div class="tab-bar" id="writingTabs">
+  <button type="button" class="tab-btn active" data-mode="email">Email</button>
+  <button type="button" class="tab-btn" data-mode="reply">Smart Reply</button>
+  <button type="button" class="tab-btn" data-mode="document">Structured Doc</button>
+  <button type="button" class="tab-btn" data-mode="grammar">Grammar &amp; Clarity</button>
+  <button type="button" class="tab-btn" data-mode="tone">Adjust Tone</button>
+  <button type="button" class="tab-btn" data-mode="translate">Translate</button>
+</div>
+
+<!-- 1-Click Quick Demo Presets -->
+<div class="template-strip">
+  <span class="tiny muted mono">PRESETS:</span>
+  <button type="button" class="preset-chip" data-preset="followup">Client Follow-Up</button>
+  <button type="button" class="preset-chip" data-preset="reply">Smart Reply Demo</button>
+  <button type="button" class="preset-chip" data-preset="status">Status Report</button>
+  <button type="button" class="preset-chip" data-preset="polish">Fix Grammar</button>
+  <button type="button" class="preset-chip" data-preset="translate">Hindi Translate</button>
+</div>
+
+<section class="two-col-grid">
+  <!-- Input Workbench -->
+  <div class="card">
+    <div class="card-header-row" style="margin-bottom: 0.4rem;">
+      <h2 id="writingFormTitle">Generate Professional Email</h2>
+      <!-- Voice-to-Text Mic Button -->
+      <button type="button" class="btn btn-mic btn-sm" data-mic-target="writingInput" title="Dictate using your microphone">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <span class="mic-label">Speak</span>
+      </button>
+    </div>
+    <p class="muted small" id="writingFormHint">Add your key points and recipient context to draft a ready-to-send email.</p>
+
+    <form id="writingForm" class="form-stack">
+      <input type="hidden" id="writingMode" value="email" />
+
+      <div class="form-group">
+        <label for="writingTitle" id="writingTitleLabel">Email Subject / Purpose</label>
+        <input type="text" id="writingTitle" placeholder="e.g., Q4 Project Delivery Timeline" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="writingTone">Tone</label>
+          <select id="writingTone">
+            <option value="Formal" selected>Formal</option>
+            <option value="Executive & Concise">Executive &amp; Concise</option>
+            <option value="Friendly & Collaborative">Friendly &amp; Collaborative</option>
+            <option value="Persuasive">Persuasive</option>
+            <option value="Diplomatic & Apologetic">Diplomatic &amp; Apologetic</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="extraFieldGroup">
+          <label for="writingExtra" id="writingExtraLabel">Recipient Role</label>
+          <input type="text" id="writingExtra" placeholder="e.g., Manager, Client, HR" />
+        </div>
+
+        <div class="form-group" id="languageFieldGroup" style="display: none;">
+          <label for="writingLanguage">Target Language</label>
+          <select id="writingLanguage">
+            <option value="Hindi" selected>Hindi (हिन्दी)</option>
+            <option value="English">English</option>
+            <option value="Spanish">Spanish</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Japanese">Japanese</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="writingInput" id="writingInputLabel">Key Points / Rough Text</label>
+          <span id="wordCountBadge" class="tiny muted mono">0 words &bull; ~0m read</span>
+        </div>
+        <textarea id="writingInput" rows="7" placeholder="Type or click 'Speak' to dictate your rough points..." required></textarea>
+      </div>
+
+      <button type="submit" id="writingSubmitBtn" class="btn btn-primary btn-full">Generate Output</button>
+    </form>
+  </div>
+
+  <!-- Live Output Panel -->
+  <div class="card">
+    <div class="card-header-row">
+      <h2>Output</h2>
+      <div class="output-actions" id="writingActionBar" style="display: none;">
+        <button type="button" id="toggleCompareBtn" class="btn btn-ghost btn-sm" style="display: none;">Compare</button>
+        <button type="button" id="copyWritingBtn" class="btn btn-ghost btn-sm">Copy</button>
+        <button type="button" id="downloadWritingBtn" class="btn btn-ghost btn-sm">Download</button>
+        <a id="mailtoBtn" href="#" class="btn btn-secondary btn-sm" style="display: none;">Open Mail</a>
+      </div>
+    </div>
+
+    <div id="compareBox" class="compare-grid" style="display: none;">
+      <div class="compare-pane">
+        <span class="tiny muted mono">BEFORE</span>
+        <div id="compareBefore" class="compare-text"></div>
+      </div>
+      <div class="compare-pane">
+        <span class="tiny accent-mint mono">AFTER</span>
+        <div id="compareAfter" class="compare-text"></div>
+      </div>
+    </div>
+
+    <div id="writingOutput" class="ai-output-box">
+      <div class="empty-state">
+        <p>Select a mode or tap a Quick Preset to generate your first workplace draft.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Searchable Saved Communications Library -->
+<section class="card mt-lg">
+  <div class="card-header-row">
+    <div>
+      <h2>Saved Library ({{ documents|length }})</h2>
+      <p class="muted small">Instant search across all generated emails, replies, docs, and translations.</p>
+    </div>
+    <input type="search" id="docSearchInput" class="search-input" placeholder="Search saved drafts..." />
+  </div>
+
+  {% if documents %}
+    <div class="saved-grid" id="savedDocsGrid">
+      {% for doc in documents %}
+        <article class="saved-card searchable-card" data-search="{{ (doc.title ~ ' ' ~ doc.doc_type ~ ' ' ~ doc.tone)|lower }}">
+          <div class="card-header-row" style="margin-bottom: 0.25rem;">
+            <div>
+              <span class="badge badge-neutral">{{ doc.doc_type|upper }}</span>
+              <span class="badge badge-priority-low">{{ doc.tone }}</span>
+              <h3>{{ doc.title }}</h3>
+            </div>
+            <form method="POST" action="{{ url_for('delete_document', doc_id=doc.id) }}">
+              <button type="submit" class="btn-icon-danger" title="Delete">&times;</button>
+            </form>
+          </div>
+          <div class="saved-preview markdown-source">{{ doc.output_text }}</div>
+          <span class="muted tiny mono">{{ doc.created_at }}</span>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>No saved drafts yet. Try a Quick Preset above to generate your first output.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
