@@ -70,11 +70,4 @@ python app.py
 
 Open `http://127.0.0.1:5000`.
 
-## Deploy Live on Render
 
-1. Push the project to GitHub (`https://github.com/priyanshuhubs/workflow-ai`).
-2. On [Render](https://render.com/docs/deploy-flask), create a **Web Service**:
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `gunicorn app:app`
-3. Add Environment Variables: `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `SECRET_KEY`.
-4. Click **Deploy Web Service**.
