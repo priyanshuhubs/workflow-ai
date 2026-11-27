@@ -40,9 +40,9 @@ Employees frequently spend time drafting professional emails, meeting summaries,
 | # | Name | Role | Contact / Profile |
 |---|------|------|-------------------|
 | 1 | **Priyanshu Negi** *(Project Lead & Creator)* | Full-Stack Architecture, Gemini AI Integration, UI/UX & Deployment | [GitHub](https://github.com/priyanshuhubs) &bull; [LinkedIn](https://www.linkedin.com/in/priyanshu-negi-a26a76384/) &bull; [Instagram](https://www.instagram.com/priyanshunegi.uk/) |
-| 2 | **Shreeshyam Rathore** | Frontend Templates & Mobile Testing | Team Member |
-| 3 | **Govind Chauhan** | Database Testing & Quality Assurance | Team Member |
-| 4 | **Anmol Gupta** | Documentation & Presentation | Team Member |
+| 2 | **Sishank Rathore** | Frontend Templates & Mobile Testing | [GitHub](https://github.com/sishank10368xlld-eng) |
+| 3 | **Govind Chauhan** | Database Testing & Quality Assurance | [GitHub](https://github.com/govindrrajput) |
+| 4 | **Anmol Gupta** | Documentation & Presentation | [GitHub](https://github.com/anmolg-codes) |
 
 **Contact (Lead Developer):** [priyanshunegi242@gmail.com](mailto:priyanshunegi242@gmail.com) &bull; +91 8057944866
 
@@ -70,11 +70,4 @@ python app.py
 
 Open `http://127.0.0.1:5000`.
 
-## Deploy Live on Render
 
-1. Push the project to GitHub (`https://github.com/priyanshuhubs/workflow-ai`).
-2. On [Render](https://render.com/docs/deploy-flask), create a **Web Service**:
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `gunicorn app:app`
-3. Add Environment Variables: `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `SECRET_KEY`.
-4. Click **Deploy Web Service**.
